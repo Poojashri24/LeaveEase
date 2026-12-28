@@ -17,7 +17,7 @@ import Navbar from "./components/Navbar";
 import LeaveForm from "./components/LeaveForm";
 import LeaveTable from "./components/LeaveTable";
 
-const API = "http://localhost:5000/api/leaves";
+const API = `${import.meta.env.VITE_API_URL}/api/leaves`;
 
 function App() {
   const [role, setRole] = useState("Employee");
