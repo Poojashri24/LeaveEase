@@ -7,10 +7,10 @@ const connectDB = require("./config/db");
 
 const app = express();
 
+
 const allowedOrigins = [
   "http://localhost:5173",
   "https://leaveeasepoojashri.vercel.app",
-  "https://leaveeasepoojashri-hywddif1y-poojashri-d-s-projects.vercel.app",
   ...(process.env.FRONTEND_URL || "")
     .split(",")
     .map((url) => url.trim().replace(/\/$/, ""))
@@ -19,7 +19,15 @@ const allowedOrigins = [
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    const isAllowed =
+      allowedOrigins.includes(origin) ||
+      /^https:\/\/leaveeasepoojashri-[a-z0-9]+-poojashri-d-s-projects\.vercel\.app$/.test(origin);
+
+    if (isAllowed) {
       return callback(null, true);
     }
 
@@ -29,6 +37,7 @@ app.use(cors({
   methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 
 app.use(express.json());
 
